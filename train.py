@@ -67,7 +67,7 @@ class model_perf(object):
         test_data[:, :, :, 0] = data[test_pairs[:,0], :, :]
         test_data[:, :, :, 1] = data[test_pairs[:,1], :, :]
 
-        string, self.test_auc[name], self.test_accuracy[name], self.test_loss[name], _, test_represent, test_prob = \
+        string, self.test_auc[name], self.test_accuracy[name], self.test_loss[name], _ = \
                 model.evaluate(test_data, test_recs, test_labels)
         print('test  {}'.format(string))
         self.names.add(name)

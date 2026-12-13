@@ -1,7 +1,9 @@
+import ast
 import importlib
 import sys
 import types
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -82,6 +84,17 @@ class TestPredict(unittest.TestCase):
         np.testing.assert_allclose(predictions, [0.3, 0.4, 0.3])
         self.assertEqual(session.calls[0][0], "prediction")
         self.assertEqual(len(session.calls), 2)
+
+    def test_training_caller_unpacks_five_evaluate_values(self):
+        tree = ast.parse(Path("train.py").read_text())
+        evaluate_assignments = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and isinstance(node.value, ast.Call)
+            and getattr(node.value.func, "attr", None) == "evaluate"
+        ]
+        self.assertEqual(len(evaluate_assignments), 1)
+        self.assertEqual(len(evaluate_assignments[0].targets[0].elts), 5)
 
     def test_evaluate_preserves_five_value_return_contract(self):
         session = FakeSession(np.array([0, 1, 1, 0]))
