@@ -44,8 +44,6 @@ class base_model(object):
                 batch_pred = sess.run(self.op_prediction, feed_dict)
 
             predictions[begin:end] = batch_pred[:end-begin]
-            represent[begin:end, :] = batch_rep[:end-begin, :]
-            prob[begin:end, :] = batch_prob[:end-begin, :]
 
         if labels is not None:
             return predictions, loss * self.batch_size / size
